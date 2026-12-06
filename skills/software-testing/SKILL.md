@@ -4,7 +4,7 @@ description: >
   Diagnose, plan, design, execute and report software testing across stacks with
   traceable cases, evidence-based gates and authorized automation.
 metadata:
-  version: "3.0.0"
+  version: "4.0.0"
 ---
 
 # Software Testing
@@ -29,7 +29,7 @@ Testing intent and at least one accessible source: a request, requirement, user 
 
 ## Outputs
 
-By default return a read-only diagnosis and prioritized recommendations. When the user requests test cases without specifying a format, deliver editable Markdown definitions; for a new multi-case catalog default to an index and one file per case as described in [reporting and export](references/reporting-and-export.md). Respect explicit output choices and established project catalog conventions. Do not ask whether to create HTML; create an HTML case view or report only when explicitly requested or already included in the caller's defined scope. A request to create cases authorizes only the requested artifacts within the permitted destination, not installation, test execution or product changes. Depending on scope and authorization, also deliver strategy, traceability, automation, separate execution records, defects, gates, and JSON, CSV, XLSX or Azure Test Plans import files. State actual checks, proposals, limitations, evidence, paths and effects. For Automatic consumers return status `complete`, `partial` or `blocked`, scope, artifacts, checks, evidence, blockers and next actions; a handoff grants no additional authority.
+By default return a read-only diagnosis and prioritized recommendations. When the user requests test cases without specifying a format, deliver editable Markdown definitions; for a new multi-case catalog default to an index and one file per case grouped in module or domain folders, as described in [reporting and export](references/reporting-and-export.md). Respect explicit output choices and established project catalog conventions. Do not ask whether to create HTML; create an HTML case view or report only when explicitly requested or already included in the caller's defined scope. A request to create cases authorizes only the requested artifacts within the permitted destination, not installation, test execution or product changes. Depending on scope and authorization, also deliver strategy, traceability, automation, separate execution records, defects, gates, and JSON, CSV, XLSX or Azure Test Plans import files. State actual checks, proposals, limitations, evidence, paths and effects. For Automatic consumers return status `complete`, `partial` or `blocked`, scope, artifacts, checks, evidence, blockers and next actions; a handoff grants no additional authority.
 
 ## Workflow
 

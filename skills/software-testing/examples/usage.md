@@ -41,7 +41,7 @@ En el proyecto de destino, con requisitos y criterios disponibles, ejecuta:
 Usa software-testing en modo Direct para crear casos de prueba a partir de los criterios de aceptación existentes en <project-path>. Guarda los casos en Markdown en la ubicación de documentación de QA del proyecto. No ejecutes pruebas ni instales dependencias.
 ```
 
-Sustituye `<project-path>` por la ruta del proyecto. Para un catálogo nuevo de varios casos, espera un índice y un archivo por caso, respetando las convenciones existentes. Revisa los enlaces, identificadores, datos, pasos y resultados esperados, así como las tildes y caracteres; no debe presentar ejecuciones supuestas. Solicita HTML expresamente si necesitas esa vista. Escenario ilustrativo; no ejecutado.
+Sustituye `<project-path>` por la ruta del proyecto. Para un catálogo nuevo de varios casos, espera un índice y un archivo por caso en carpetas de módulo o dominio, respetando las convenciones existentes; si no las hay, la ruta predeterminada es `docs/qa/test-case/`. Revisa los enlaces, identificadores, datos, pasos y resultados esperados, así como las tildes y caracteres; no debe presentar ejecuciones supuestas. Solicita HTML expresamente si necesitas esa vista. Escenario ilustrativo; no ejecutado.
 
 ## English
 
@@ -80,4 +80,4 @@ In the target project, with requirements and criteria available, run:
 Use software-testing in Direct mode to create test cases from the existing acceptance criteria in <project-path>. Save the cases in Markdown in the project's QA documentation location. Do not run tests or install dependencies.
 ```
 
-Replace `<project-path>` with the project path. For a new multi-case catalog, expect an index and one file per case, respecting existing conventions. Check links, identifiers, data, steps and expected results, as well as accented and other characters; do not present assumed executions. Explicitly request HTML if that view is needed. Illustrative scenario; not executed.
+Replace `<project-path>` with the project path. For a new multi-case catalog, expect an index and one file per case in module or domain folders, respecting existing conventions; if none exist, the default location is `docs/qa/test-case/`. Check links, identifiers, data, steps and expected results, as well as accented and other characters; do not present assumed executions. Explicitly request HTML if that view is needed. Illustrative scenario; not executed.
