@@ -50,6 +50,7 @@ Usa database-design en <workspace> para analizar la evidencia disponible en <sco
 
 Un diseño, cambio local, migración, documentación o diagnóstico acorde con el prompt, con supuestos y evidencia identificados y sin efectos no autorizados.
 La documentación persistente usa la ubicación existente del proyecto o, en su ausencia, `docs/data/`; solo se crean los archivos necesarios.
+Para un diseño nuevo completo, se espera un diccionario por campo y, para SQL, un diagrama entidad-relación Mermaid con tablas, campos y claves, salvo que se solicite un alcance menor.
 
 ### Criterios de revisión
 
@@ -109,6 +110,7 @@ Use database-design in <workspace> to analyze available evidence in <scope> abou
 
 A design, local change, migration, documentation or diagnosis matching the prompt, with identified assumptions and evidence and no unauthorized effects.
 Persistent documentation uses the project's existing location or, if none exists, `docs/data/`; only necessary files are created.
+For a complete new design, expect a field-level dictionary and, for SQL, a Mermaid entity-relationship diagram with tables, fields and keys unless a narrower scope is requested.
 
 ### Review criteria
 
