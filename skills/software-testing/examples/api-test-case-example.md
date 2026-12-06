@@ -25,7 +25,10 @@ revoked. These are invented example requirements, not facts about any project.
 | 3 | Send `POST <base-url>/sessions/refresh` with `Content-Type: application/json` and body `{"refreshToken":"<refresh-token>"}`. | HTTP 401, as stated in the fictional contract. |
 
 - **Final expected result:** The same refresh token is rejected after logout.
-- **Cleanup / notes:** Discard the in-memory token and remove the synthetic user using the environment's authorized procedure.
+- **Actual result:** Not run.
+- **Execution status:** Blocked until the base URL and fixture procedure are supplied.
+- **Observations / evidence / defects:** None recorded.
+- **Cleanup:** Discard the in-memory token and remove the synthetic user using the environment's authorized procedure.
 
 Illustrative scenario; not executed. Actual results, evidence and defect links
 belong in a separate run record.

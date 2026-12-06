@@ -24,7 +24,10 @@ data and expectations with verified project sources when creating real cases.
 | 3 | Select Sign in. | Access is granted and the dashboard appears. |
 
 - **Final expected result:** The active user reaches the dashboard.
-- **Cleanup / notes:** Remove the temporary user according to the environment's authorized procedure.
+- **Actual result:** Not run.
+- **Execution status:** Not run.
+- **Observations / evidence / defects:** None recorded.
+- **Cleanup:** Remove the temporary user according to the environment's authorized procedure.
 
 The masking expectation is a fictional assumption for this example; verify it
 against the real project rather than treating it as a universal requirement.

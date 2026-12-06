@@ -17,9 +17,14 @@
 | 1 | | |
 
 - **Final expected result:**
-- **Cleanup / notes:**
+- **Actual result:** Not run.
+- **Execution status:** Not run; add blocked reason if prerequisites are unavailable.
+- **Observations / evidence / defects:** None recorded; identify a separate run record when one exists.
+- **Cleanup:**
 
 Optional: include an inline Mermaid flowchart when requested or useful for a
 complex scenario, following the case contract. Keep the full steps above.
 
-Execution status, actual results, evidence and defect links belong in a separate run record.
+The execution fields above are an explicitly labeled summary, not a run record.
+Store actual per-run results, evidence and defect links in separate run records;
+update a summary only from an identified run and include its ID and timestamp.

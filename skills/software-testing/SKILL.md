@@ -4,7 +4,7 @@ description: >
   Diagnose, plan, design, execute and report software testing across stacks with
   traceable cases, evidence-based gates and authorized automation.
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Software Testing
@@ -59,6 +59,7 @@ When requested, add complementary Mermaid flowcharts to cases; otherwise use the
 - [ ] Automated tests and performance plans follow applicable project conventions and the relevant testing practices.
 - [ ] Default case deliverables are Markdown; any requested HTML is consistent with its Markdown source and uses the requested identity.
 - [ ] Cases contain actionable steps, observable expected results, priority and safe reproducible data or explicitly identified gaps.
+- [ ] Every case visibly includes the requested execution summary fields; unexecuted cases never imply pass or fail and actual run evidence remains separately identifiable.
 - [ ] Any case flowchart matches the sourced scenario and its steps and does not imply execution.
 - [ ] Saved output preserves the requested language and characters; encoding defects are corrected or reported.
 - [ ] Metrics, charts and gates have sources, denominators and visible unknowns.
