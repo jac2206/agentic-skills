@@ -4,7 +4,7 @@ description: >
   Diagnose, plan, design, execute and report software testing across stacks with
   traceable cases, evidence-based gates and authorized automation.
 metadata:
-  version: "2.4.0"
+  version: "3.0.0"
 ---
 
 # Software Testing
@@ -29,7 +29,7 @@ Testing intent and at least one accessible source: a request, requirement, user 
 
 ## Outputs
 
-By default return a read-only diagnosis and prioritized recommendations. When the user requests test cases without specifying a format, deliver editable Markdown definitions. Do not ask whether to create HTML; create an HTML case view or report only when explicitly requested or already included in the caller's defined scope. An explicit format or output restriction takes precedence. A request to create cases authorizes only the requested artifacts within the permitted destination, not installation, test execution or product changes. Depending on scope and authorization, also deliver strategy, traceability, automation, separate execution records, defects, gates, and JSON, CSV, XLSX or Azure Test Plans import files. State actual checks, proposals, limitations, evidence, paths and effects. For Automatic consumers return status `complete`, `partial` or `blocked`, scope, artifacts, checks, evidence, blockers and next actions; a handoff grants no additional authority.
+By default return a read-only diagnosis and prioritized recommendations. When the user requests test cases without specifying a format, deliver editable Markdown definitions; for a new multi-case catalog default to an index and one file per case as described in [reporting and export](references/reporting-and-export.md). Respect explicit output choices and established project catalog conventions. Do not ask whether to create HTML; create an HTML case view or report only when explicitly requested or already included in the caller's defined scope. A request to create cases authorizes only the requested artifacts within the permitted destination, not installation, test execution or product changes. Depending on scope and authorization, also deliver strategy, traceability, automation, separate execution records, defects, gates, and JSON, CSV, XLSX or Azure Test Plans import files. State actual checks, proposals, limitations, evidence, paths and effects. For Automatic consumers return status `complete`, `partial` or `blocked`, scope, artifacts, checks, evidence, blockers and next actions; a handoff grants no additional authority.
 
 ## Workflow
 
@@ -58,6 +58,7 @@ When requested, add complementary Mermaid flowcharts to cases; otherwise use the
 - [ ] Cases describe individually verifiable scenarios with concrete actions and observable expectations; proposed or unknown behavior is identified.
 - [ ] Automated tests and performance plans follow applicable project conventions and the relevant testing practices.
 - [ ] Default case deliverables are Markdown; any requested HTML is consistent with its Markdown source and uses the requested identity.
+- [ ] The catalog index and individual case files reconcile, shared-data links resolve, and existing content is preserved.
 - [ ] Cases contain actionable steps, observable expected results, priority and safe reproducible data or explicitly identified gaps.
 - [ ] Every case visibly includes the requested execution summary fields; unexecuted cases never imply pass or fail and actual run evidence remains separately identifiable.
 - [ ] Any case flowchart matches the sourced scenario and its steps and does not imply execution.
@@ -70,4 +71,4 @@ When requested, add complementary Mermaid flowcharts to cases; otherwise use the
 
 ## Validation
 
-Inspect scope, source links and authorization. For each generated case apply the executability review in the [case contract](references/cases-and-traceability.md), resolving vague steps or explicitly marking missing information and affected cases as blocked. For each flowchart compare its nodes, branches and order with the case and sources, and validate Mermaid syntax and rendering when tools are available; disclose unperformed checks. Check case/run separation, trace mappings, sanitization, status counts and gate arithmetic. For generated reports test filters, keyboard use, responsive layout and untrusted content in an available browser; disclose unperformed checks. Parse exports and compare records; open XLSX in a compatible reader when available and check Azure columns and rows against current Microsoft documentation. Never present an example as an actual execution. See the [bilingual usage guide](examples/usage.md).
+Inspect scope, source links and authorization. For each generated case apply the executability review in the [case contract](references/cases-and-traceability.md), resolving vague steps or explicitly marking missing information and affected cases as blocked. Check the index against case IDs, paths and states; open relative links including shared fixtures and reread saved files for encoding defects. For each flowchart compare its nodes, branches and order with the case and sources, and validate Mermaid syntax and rendering when tools are available; disclose unperformed checks. Check case/run separation, trace mappings, sanitization, status counts and gate arithmetic. For generated reports test filters, keyboard use, responsive layout and untrusted content in an available browser; disclose unperformed checks. Parse exports and compare records; open XLSX in a compatible reader when available and check Azure columns and rows against current Microsoft documentation. Never present an example as an actual execution. See the [bilingual usage guide](examples/usage.md).
