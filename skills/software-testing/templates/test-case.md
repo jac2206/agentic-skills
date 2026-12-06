@@ -19,4 +19,7 @@
 - **Final expected result:**
 - **Cleanup / notes:**
 
+Optional: include an inline Mermaid flowchart when requested or useful for a
+complex scenario, following the case contract. Keep the full steps above.
+
 Execution status, actual results, evidence and defect links belong in a separate run record.
