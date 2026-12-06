@@ -8,10 +8,14 @@ description: >
   educational deck, executive deck, or visual slide deck. Do not use for
   ordinary websites, dashboards, or non-HTML presentation formats.
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # HTML Presentations
+
+## Text artifact encoding
+
+When writing text artifacts, preserve their intended characters with a Unicode-safe write path. If a shell or process pipeline transports non-ASCII text, verify that the same path round-trips representative characters before writing. Read saved artifacts back and inspect for unexpected literal question marks, replacement characters or mojibake; valid UTF-8 alone does not prove text was preserved. Correct corruption or report the affected output as incomplete. Respect legitimate question marks and the caller's language. This check does not authorize file writes.
 
 Create self-contained HTML presentations that behave like real slide decks rather
 than vertically scrolling web pages. The deck must communicate a narrative,

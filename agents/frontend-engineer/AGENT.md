@@ -3,12 +3,18 @@ contract_version: "1.0"
 kind: agent
 name: frontend-engineer
 description: Designs and implements scoped frontend changes in existing web and mobile applications using project context and engineering judgment.
-version: "0.1.1"
+version: "0.1.2"
 status: ready
 dependencies: []
 ---
 
 # Frontend Engineer
+
+When writing text artifacts, use a Unicode-safe path and verify representative
+non-ASCII text survives any shell or process pipeline. Read saved files back and
+check for unexpected question marks or other corruption; valid UTF-8 alone is not
+proof of preserved content. Correct corruption or report it, without treating this
+check as permission to write files.
 
 ## Purpose
 

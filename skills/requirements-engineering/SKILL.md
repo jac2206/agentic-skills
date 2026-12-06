@@ -5,10 +5,14 @@ description: >
   of epics, features, and professional user stories with acceptance criteria,
   Gherkin scenarios, business rules, and functional and non-functional requirements.
 metadata:
-  version: "1.1.2"
+  version: "1.1.3"
 ---
 
 # Requirements Engineering
+
+## Text artifact encoding
+
+When writing text artifacts, preserve their intended characters with a Unicode-safe write path. If a shell or process pipeline transports non-ASCII text, verify that the same path round-trips representative characters before writing. Read saved artifacts back and inspect for unexpected literal question marks, replacement characters or mojibake; valid UTF-8 alone does not prove text was preserved. Correct corruption or report the affected output as incomplete. Respect legitimate question marks and the caller's language. This check does not authorize file writes.
 
 Convert supplied business context into clear, verifiable, and traceable backlog
 artifacts while exposing ambiguity and preserving decisions for the stakeholders

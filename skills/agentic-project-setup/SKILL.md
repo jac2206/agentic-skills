@@ -5,7 +5,7 @@ description: >
   safe, effective AI-agent collaboration while preserving its proven structure
   and handing specialized work to the appropriate Skill.
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # Agentic Project Setup
@@ -416,3 +416,7 @@ selected recommendation in a follow-up request.
 The key scenario is a well-configured project: a repeated Setup run must
 preserve its structure and content, report Keep where appropriate, and make no
 unnecessary reconstruction.
+
+## Text artifact encoding
+
+When writing text artifacts, preserve their intended characters with a Unicode-safe write path. If a shell or process pipeline transports non-ASCII text, verify that the same path round-trips representative characters before writing. Read saved artifacts back and inspect for unexpected literal question marks, replacement characters or mojibake; valid UTF-8 alone does not prove text was preserved. Correct corruption or report the affected output as incomplete. Respect legitimate question marks and the caller's language. This check does not authorize file writes.

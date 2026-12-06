@@ -20,6 +20,12 @@ dependencies: []
 
 # <Agent Title>
 
+When writing text artifacts, use a Unicode-safe path and verify representative
+non-ASCII text survives any shell or process pipeline. Read saved files back and
+check for unexpected question marks or other corruption; valid UTF-8 alone is not
+proof of preserved content. Correct corruption or report it, without treating this
+check as permission to write files.
+
 ## Purpose
 
 <One delegated responsibility; why an existing Skill or workflow is insufficient.>

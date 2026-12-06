@@ -4,10 +4,14 @@ description: >
   Analyze, design, evolve, compare, review, and validate software architectures
   against real requirements and constraints without prescribing a stack or pattern.
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # Software Architecture Design
+
+## Text artifact encoding
+
+When writing text artifacts, preserve their intended characters with a Unicode-safe write path. If a shell or process pipeline transports non-ASCII text, verify that the same path round-trips representative characters before writing. Read saved artifacts back and inspect for unexpected literal question marks, replacement characters or mojibake; valid UTF-8 alone does not prove text was preserved. Correct corruption or report the affected output as incomplete. Respect legitimate question marks and the caller's language. This check does not authorize file writes.
 
 Design and evaluate technical solutions proportionate to actual needs, constraints
 and evidence. Applies to new and existing backend, frontend, mobile, full-stack,

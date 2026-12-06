@@ -6,10 +6,14 @@ description: >
   or academic audiences need to understand a project's problem, solution,
   architecture, capabilities, user experience, technology, and evidence status.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Project Documentation Blueprint
+
+## Text artifact encoding
+
+When writing text artifacts, preserve their intended characters with a Unicode-safe write path. If a shell or process pipeline transports non-ASCII text, verify that the same path round-trips representative characters before writing. Read saved artifacts back and inspect for unexpected literal question marks, replacement characters or mojibake; valid UTF-8 alone does not prove text was preserved. Correct corruption or report the affected output as incomplete. Respect legitimate question marks and the caller's language. This check does not authorize file writes.
 
 Transform an inspectable software project into a visual Project Blueprint: a
 concise web narrative that explains what the project is, why it exists, how it

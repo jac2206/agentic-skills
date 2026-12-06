@@ -117,6 +117,13 @@ Skill instructions and filenames remain in English.
 
 Generated artifacts should normally use the language requested by the user or the language used in the input material.
 
+Preserve Unicode when writing text artifacts, including through shell and process
+pipelines. Round-trip representative non-ASCII text through the chosen write path
+before using it, then read saved outputs back and inspect for corruption, including
+unexpected literal question marks. Valid UTF-8 alone does not establish that the
+intended characters survived. Preserve legitimate punctuation and report unresolved
+corruption; this rule does not grant authority to write files.
+
 Technical names, APIs, programming identifiers, and product names should remain in their original form.
 
 ---

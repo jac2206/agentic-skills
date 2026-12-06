@@ -5,10 +5,14 @@ description: >
   across web and mobile, respecting existing identities and technology while
   using the JAC Design System when no other identity is established.
 metadata:
-  version: "1.4.2"
+  version: "1.4.3"
 ---
 
 # UI/UX Design System
+
+## Text artifact encoding
+
+When writing text artifacts, preserve their intended characters with a Unicode-safe write path. If a shell or process pipeline transports non-ASCII text, verify that the same path round-trips representative characters before writing. Read saved artifacts back and inspect for unexpected literal question marks, replacement characters or mojibake; valid UTF-8 alone does not prove text was preserved. Correct corruption or report the affected output as incomplete. Respect legitimate question marks and the caller's language. This check does not authorize file writes.
 
 ## Purpose
 

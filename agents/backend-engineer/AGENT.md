@@ -3,12 +3,18 @@ contract_version: "1.0"
 kind: agent
 name: backend-engineer
 description: Implements scoped backend changes in existing projects using project evidence and engineering judgment.
-version: "0.1.1"
+version: "0.1.2"
 status: ready
 dependencies: []
 ---
 
 # Backend Engineer
+
+When writing text artifacts, use a Unicode-safe path and verify representative
+non-ASCII text survives any shell or process pipeline. Read saved files back and
+check for unexpected question marks or other corruption; valid UTF-8 alone is not
+proof of preserved content. Correct corruption or report it, without treating this
+check as permission to write files.
 
 ## Purpose
 
