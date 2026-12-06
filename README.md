@@ -8,7 +8,7 @@ The eleven original Skills retain their structure and behavior. Agent Factory
 uses the existing contracts and templates to author reusable agent definitions;
 Diagram Engineering adds focused Mermaid and Draw.io diagram authoring and validation.
 Code Review adds local, read-only reviews with temporary offline HTML reports.
-The library now contains fourteen Skills. The repository also defines authoring
+The library now contains fifteen Skills. The repository also defines authoring
 standards, frontend and backend engineer definitions, and one draft YAML workflow
 for architecture and security review. It includes no workflow executor, adapters,
 or repository-specific CLI.
@@ -57,6 +57,7 @@ agentic-skills/
 │   ├── project-documentation-blueprint/
 │   ├── requirements-engineering/
 │   ├── software-architecture-design/
+│   ├── software-testing/
 │   ├── spec-driven-development/
 │   ├── skill-factory/                 # Includes Skill and usage authoring templates
 │   └── ui-ux-design-system/
@@ -67,7 +68,7 @@ agentic-skills/
     └── architecture-security-review/workflow.yaml  # Draft declarative reference
 ```
 
-The repository contains fourteen Skills. Every Skill must have a `SKILL.md` and a
+The repository contains fifteen Skills. Every Skill must have a `SKILL.md` and a
 bilingual `examples/usage.md`; add other references, templates, examples, or scripts
 only when they provide real value. Keep Skill-specific resources inside that
 Skill's directory. Skill authoring templates are bundled under
@@ -175,7 +176,7 @@ For example, install the UI/UX Skill globally from this checkout:
 npx skills add . --skill ui-ux-design-system --agent codex --global --copy
 ```
 
-Replace `architecture-documentation` with a Skill name such as `agent-factory`, `agentic-project-setup`, `application-security-review`, `architecture-documentation`, `backend-documentation`, `code-review`, `diagram-engineering`, `html-presentations`, `project-documentation-blueprint`, `requirements-engineering`, `spec-driven-development`, `software-architecture-design`, `ui-ux-design-system`, or `skill-factory`. The `presentations/` directory declares the Skill name `html-presentations` in its frontmatter.
+Replace `architecture-documentation` with a Skill name such as `agent-factory`, `agentic-project-setup`, `application-security-review`, `architecture-documentation`, `backend-documentation`, `code-review`, `diagram-engineering`, `html-presentations`, `project-documentation-blueprint`, `requirements-engineering`, `spec-driven-development`, `software-architecture-design`, `software-testing`, `ui-ux-design-system`, or `skill-factory`. The `presentations/` directory declares the Skill name `html-presentations` in its frontmatter.
 
 Diagram Engineering bundles adapted scripts, icon references and visual examples
 from Architecture Documentation. It can be installed independently, including
@@ -310,6 +311,7 @@ criteria, and execution status. They describe the same task and authority bounda
 | [html-presentations](skills/presentations/SKILL.md) | Creates self-contained HTML slide decks with presentation controls and visual guidance. | [Guide and prompt](skills/presentations/examples/usage.md) |
 | [project-documentation-blueprint](skills/project-documentation-blueprint/SKILL.md) | Turns project evidence into a visual, navigable HTML Blueprint. | [Guide and prompt](skills/project-documentation-blueprint/examples/usage.md) |
 | [requirements-engineering](skills/requirements-engineering/SKILL.md) | Produces traceable backlogs with stories, acceptance criteria and explicit readiness. | [Guide and prompt](skills/requirements-engineering/examples/usage.md) |
+| [software-testing](skills/software-testing/SKILL.md) | Diagnoses, plans and reports evidence-based software testing across stacks. | [Guide and prompt](skills/software-testing/examples/usage.md) |
 | [skill-factory](skills/skill-factory/SKILL.md) | Designs, creates, reviews and improves focused reusable Skills. | [Guide and prompt](skills/skill-factory/examples/usage.md) |
 | [software-architecture-design](skills/software-architecture-design/SKILL.md) | Designs and evaluates architectures against actual requirements and constraints. | [Guide and prompt](skills/software-architecture-design/examples/usage.md) |
 | [spec-driven-development](skills/spec-driven-development/SKILL.md) | Manages proportionate change specifications, implementation, verification and closure. | [Guide and prompt](skills/spec-driven-development/examples/usage.md) |

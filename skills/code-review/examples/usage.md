@@ -10,12 +10,14 @@ Operational instructions: [Code Review](../SKILL.md).
 
 Revisa cambios locales, ramas o módulos contra las reglas reales del proyecto.
 Entrega evidencia, puntuación justificable y un HTML temporal para decidir qué
-recomendaciones atender. No modifica código ni ejecuta escrituras Git.
+recomendaciones atender, o una salida ligera en el chat si se solicita. No modifica
+código ni ejecuta escrituras Git.
 
 ### Contexto
 
 Abre el proyecto objetivo en Codex y proporciona esta Skill con todos sus recursos.
 Para los módulos incluidos necesitas Node.js 20+ y Git; no hay dependencias nuevas.
+La salida ligera puede usar comandos Git seguros sin Node.js si no necesita los módulos.
 Reemplaza `<backend-path>`, `<base-branch>` y `<module-path>` por valores reales.
 El HTML se crea en el temporal del sistema, fuera del backend. Si no has elegido
 idioma, la Skill te preguntará: español, inglés u otro que puedas escribir. Para
@@ -33,6 +35,19 @@ ni ejecutes operaciones Git de escritura. Informa ruta, cobertura y checks reale
 ```
 
 Variantes equivalentes:
+
+Para una revisión ligera de cambios locales, sin informe HTML:
+
+```text
+Usa $code-review en <backend-path> en modo Quick Review con salida ligera en el
+chat. Revisa staged, unstaged y untracked relevantes y presenta hallazgos con
+evidencia, alcance y comprobaciones realizadas o pendientes. No generes HTML ni
+modifiques el proyecto o hagas escrituras Git.
+```
+
+La salida ligera no calcula puntuación ni propone commits salvo que se soliciten;
+si se piden, se aplican las reglas de evidencia correspondientes. No incluye
+exportación de decisiones. El ejemplo anterior sigue usando el informe completo.
 
 ```text
 Usa $code-review en <backend-path> en modo Pull Request Review con base
@@ -86,12 +101,14 @@ módulo. Comparar reglas, cobertura y estado Git antes/después sin aplicar fixe
 
 Review local changes, branches or modules against actual project rules. Produce
 evidence, justified alignment scores and temporary HTML for recommendation
-decisions. It never changes code or executes Git writes.
+decisions, or a light response in chat when requested. It never changes code or
+executes Git writes.
 
 ### Context
 
 Open the target project in Codex and make this Skill and its bundled resources
 available. Included modules need Node.js 20+ and Git; no new dependencies are needed.
+Light output can use safe Git commands without Node.js when modules are not needed.
 Replace `<backend-path>`, `<base-branch>` and `<module-path>` with actual values.
 HTML goes to system temporary storage outside the backend. If no language has been
 selected, the Skill will ask: Spanish, English or another language you can enter.
@@ -110,6 +127,19 @@ or execute Git writes. Report the exact path, coverage and actual checks.
 ```
 
 Equivalent variants:
+
+For a light review of local changes without an HTML report:
+
+```text
+Use $code-review on <backend-path> in Quick Review mode with light output in chat.
+Review relevant staged, unstaged and untracked changes and present evidence-backed
+findings, scope, and checks performed or pending. Do not generate HTML, modify the
+project, or perform Git writes.
+```
+
+Light output does not calculate a score or propose commits unless requested; if
+requested, the corresponding evidence rules apply. It does not include decision
+export. The example above still uses the full report.
 
 ```text
 Use $code-review on <backend-path> in Pull Request Review mode with base

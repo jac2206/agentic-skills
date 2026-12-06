@@ -22,7 +22,7 @@ Describe the system purpose, actors, external systems, scope, and top-level inte
 
 ## Component diagram
 
-Link both `component-diagram.mmd` and the editable `component-diagram.drawio`. Keep the two diagrams semantically aligned. These are the logical component views; retain them alongside the additional cloud infrastructure Draw.io. Embed Mermaid here when useful; keep Draw.io XML in its standalone `.drawio` file.
+Link both `component-diagram.mmd` and the editable `component-diagram.drawio`. Keep the two diagrams semantically aligned. These are the logical component views; retain them alongside any selected cloud infrastructure Draw.io. Embed Mermaid here when useful; keep Draw.io XML in its standalone `.drawio` file.
 
 ## Runtime and integration paths
 
@@ -34,7 +34,7 @@ Describe data ownership, stores, important relationships, and flow. Mark unspeci
 
 ## Cloud infrastructure and deployment
 
-Name the selected target provider and explain whether the topology is configured, deployed, inferred, or proposed. Always link the additional, separate provider-named infrastructure Draw.io (`aws-infrastructure.drawio` by default, `google-cloud-infrastructure.drawio` for Google Cloud, or `azure-infrastructure.drawio` for Azure); it supplements and does not replace the component diagrams. Generate only the selected provider unless the user explicitly requests multi-cloud alternatives. If the user did not name a target provider, this is a proposed AWS design and must use native AWS service icons. A current stack hosted on other providers does not replace this target diagram. If current providers differ from the target, describe them as current or user-reported and link a separate `current-deployment.drawio` when useful. Include only evidenced or explicitly proposed network, runtime, ingress, and storage boundaries. Never describe a proposal as deployed.
+Describe evidenced current deployment without assuming a target cloud. When a cloud recommendation is selected, name each selected provider, label the proposed topology and link a separate provider-named infrastructure Draw.io for each. These views supplement the component diagrams. Use a descriptive filename for other providers. If current hosting differs from the target, describe it as current or user-reported and link `current-deployment.drawio` when useful. If a recommendation was declined, omit the proposal and retain supported current hosting facts. Include only evidenced or explicitly proposed boundaries. Never describe a proposal as deployed.
 
 In the deployment diagram, distinguish the provider scope, any known or proposed account/project/subscription and region, network boundaries such as VPC/VNet, and external clients or systems. Put external clients and integrations outside the provider boundary unless they are hosted there. Mark unknown placement `TBD`; do not invent a region, subnet, or availability zone. Mark proposed boundaries visibly.
 
@@ -54,7 +54,7 @@ List the decisions or missing sources needed to resolve material unknowns. Do no
 
 - Component diagram: `component-diagram.mmd`
 - Editable component diagram: `component-diagram.drawio`
-- Cloud infrastructure: `<provider>-infrastructure.drawio` (for example, `aws-infrastructure.drawio`)
+- When selected, cloud infrastructure: `<provider>-infrastructure.drawio` (for example, `aws-infrastructure.drawio`)
 - Current deployment (only when separate): `current-deployment.drawio`
 - Archify architecture: link the HTML and candidate JSON at the actual paths produced by the installed Archify Skill (required when installed; omit when unavailable)
 

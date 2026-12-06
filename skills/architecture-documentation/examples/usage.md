@@ -17,6 +17,13 @@ especificación de arquitectura. Una solicitud de un solo diagrama puede ser men
 que este ejemplo de paquete completo. Archify es opcional y requiere que su Skill
 esté instalada y pueda utilizarse.
 
+Si el paquete completo no indica si se desea una recomendación de arquitectura
+en la nube, la Skill pregunta primero. Si la respuesta es afirmativa y no hay
+proveedor elegido, ofrece Google Cloud, Azure, AWS u otro proveedor escrito por
+el usuario. Si la respuesta es negativa, documenta la arquitectura sin propuesta
+de nube y conserva los hechos conocidos del despliegue actual. El siguiente
+ejemplo ya selecciona AWS, por lo que no requiere volver a preguntar.
+
 ### Prompt de ejemplo
 
 ```text
@@ -65,6 +72,12 @@ Creates evidence-based architecture documentation with complementary component a
 Open an application repository with inspectable source or supply an architecture
 specification. Diagram-only requests can be smaller than this full-package example.
 Optional Archify output depends on that Skill being installed and usable.
+
+If a full-package request does not say whether a cloud architecture recommendation
+is wanted, the Skill asks first. If yes and no provider was selected, it offers
+Google Cloud, Azure, AWS, or another provider entered by the user. If no, it
+documents the architecture without a cloud proposal and retains known current
+deployment facts. The following example already selects AWS, so it does not ask again.
 
 ### Example prompt
 

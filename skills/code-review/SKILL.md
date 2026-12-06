@@ -2,11 +2,11 @@
 name: code-review
 description: >
   Reviews local changes, branch changes or repository modules against evidenced
-  project standards, with a temporary offline HTML diff, findings, reproducible
+  project standards, with concise findings or a temporary offline HTML diff, reproducible
   alignment scores, exported user decisions and commit advice. Read-only review;
   never applies fixes or performs Git writes.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Code Review
@@ -40,7 +40,16 @@ existing safe validation results, score weights/coverage threshold, output langu
 Markdown/JSON exports and decisions from a previous report. Preserve prior decisions
 but revalidate them against the review ID, snapshot ID and finding IDs.
 
-Honor an explicit report language or established preference. Otherwise, before
+Quick Review supports an explicitly requested **Light output** in the conversation.
+Use the existing HTML workflow by default, including when HTML, decision export or
+the full report is requested. Light output is only a presentation choice: it does
+not narrow the requested change scope or lower the standard of evidence. Do not
+infer a small scope solely from a small diff. If a quality score or commit advice
+is explicitly requested in Light output, apply the corresponding full workflow
+and its evidence requirements; do not fabricate or approximate either.
+
+For Light output, honor the requested language or established conversation language.
+For HTML, honor an explicit report language or established preference. Otherwise, before
 generating the report, ask the user to select **Spanish**, **English**, or **Other**
 and enter the desired language. Use the host's free-text Other option when provided;
 do not duplicate it. Continue independent evidence gathering while waiting, and
@@ -59,6 +68,16 @@ bundled modules and HTML generator. No additional runtime packages are required.
 Missing tools block only dependent work; disclose a partial review.
 
 ## Outputs
+
+For Quick Review with explicitly requested Light output, return a concise review
+in the conversation: scope and staged/unstaged/untracked coverage; findings ordered
+by severity with verified paths/lines, evidence, impact and recommendation; checks
+performed and not run; exclusions and limitations. If no findings are confirmed,
+say so and identify residual risks or missing checks. Do not generate a score,
+commit advice, HTML, exports or decision workflow unless separately requested.
+No findings does not establish approval or a passing score.
+
+For the default HTML workflow, produce:
 
 - A unique temporary `report.html` outside the target, with dashboard, status,
   scores, coverage, Git statistics, reviewed files, side-by-side/unified diffs,
@@ -93,6 +112,12 @@ Missing tools block only dependent work; disclose a partial review.
    Use the dimension prompts in the protocol. Verify each finding; consolidate
    shared causes. Distinguish introduced, existing and unknown origin. A change
    finding needs evidence in the changed behavior, not mere nearby debt.
+   For Light output, perform steps 1–4 and the evidence and safe-check requirements
+   of step 5, then deliver the concise result described in Outputs. Populate the
+   full data contract and perform steps 6–9 only when their corresponding score,
+   HTML, decisions or commit advice are requested. A request for decision export
+   uses the HTML workflow. An HTML request uses the entire default workflow,
+   including its scoring and lifecycle requirements.
 5. **Findings and checks.** Populate the [data contract](references/data-contract.md).
    Record positive evidence as strengths and passed rules as well as violations.
    Every finding has an ID, real file, optional verified side/line range, dimension,
@@ -224,13 +249,13 @@ Optional typed references, only when available and relevant:
 - [ ] Applicable standards are sourced; strengths and findings have real evidence.
 - [ ] Findings are actionable, deduplicated and correctly associated with file/side/lines;
       feasible code examples respect the observed architecture and state assumptions.
-- [ ] Scores use verified rules, explicit weights, coverage and adequacy thresholds.
+- [ ] When produced, scores use verified rules, explicit weights, coverage and adequacy thresholds.
 - [ ] Blockers, uncertainty, existing debt and missing checks remain visible.
-- [ ] Offline HTML is legible, responsive, keyboard usable and injection resistant.
-- [ ] Decisions export identity/reasons/affected paths, accepted examples and the
+- [ ] When produced, offline HTML is legible, responsive, keyboard usable and injection resistant.
+- [ ] When produced, decisions export identity/reasons/affected paths, accepted examples and the
       explicit implementation choice without applying changes. A changed selection
       requires a new Yes/No choice; older payloads default to no implementation request.
-- [ ] Commit advice is proposed for relevant changes when evidence supports it,
+- [ ] When the HTML workflow or commit advice is requested, commit advice is proposed for relevant changes when evidence supports it,
       follows detected conventions and labels actual validation status and pending work.
 - [ ] Report narrative follows the user's choice, interface fallback is disclosed
       when necessary, and commit messages are in English.
