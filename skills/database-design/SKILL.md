@@ -4,7 +4,7 @@ description: >
   Select, design, evolve, review and document databases and data models across
   relational and non-relational stacks, with evidence and bounded effects.
 metadata:
-  version: "1.1.0"
+  version: "1.3.0"
 ---
 
 # Database Design
@@ -15,11 +15,11 @@ Turn requirements or existing evidence into a suitable, traceable database desig
 
 ## When to use
 
-Use for database selection, conceptual/logical/physical modeling, schemas, SQL, ORM models, migrations, query/index design, seed or synthetic data, diagnosis, diagrams and database documentation. Select only the capabilities needed for the request.
+Use for database selection, conceptual/logical/physical modeling, schemas, SQL, ORM models, migrations, query/index design, seed or synthetic data, diagnosis, diagrams and database documentation. When requested, analyze DBA concerns and recommend designs or generate scripts. Select only the capabilities needed for the request.
 
 ## When not to use
 
-Do not replace application architecture, security review, testing or operations work; hand off specialized concerns. Do not infer permission to connect to or change a database from a design or review request.
+Do not replace application architecture, security review, testing or ongoing database operations; hand off specialized concerns. Do not infer permission to connect to or change a database from a design or review request.
 
 ## Inputs
 
@@ -37,7 +37,7 @@ For Automatic consumers return `complete`, `partial` or `blocked`, scope, eviden
 
 1. Inspect applicable instructions, requirements and available project sources read-only. Identify existing engines, ORM mappings, migration history, naming, conventions and data access. Separate repository-defined state from observed live state, with source and observation time; neither proves the other. Never expose credentials or sensitive records.
 2. Identify mode, deliverables, authorized effects and important unknowns. For a new design or technology choice apply [modeling and selection](references/modeling-and-selection.md); for existing systems preserve the stack and constrain change to the objective. Use documented access patterns and risks, not invented workload metrics.
-3. Develop only necessary conceptual, logical and physical views, constraints and access paths. Trace business rules to sources; label proposals and assumptions. For NoSQL use the native storage and access model. For implementation or evolution follow [change and validation](references/change-and-validation.md); inspect existing code and migrations before scoped edits. Produce complete requested SQL even when migrations are recommended.
+3. Develop only necessary conceptual, logical and physical views, constraints and access paths. Apply relevant [design and review practices](references/design-and-review-practices.md) to new designs, existing-model diagnoses and evolution; explain inapplicable or unknown concerns when material. For relevant DBA diagnosis or requested scripts use [DBA analysis](references/dba-analysis.md). Trace business rules to sources; label proposals and assumptions. For NoSQL use the native storage and access model. For implementation or evolution follow [change and validation](references/change-and-validation.md); inspect existing code and migrations before scoped edits. Produce complete requested SQL even when migrations are recommended.
 4. For requested diagrams, provide the selected model and explicit ER type and Mermaid format to `skill/diagram-engineering`; select Draw.io when requested. For NoSQL choose a diagram suited to the storage model. If that Skill or a necessary renderer is unavailable, report the limitation and supply a clearly labeled textual model or independently authored diagram only if feasible; do not claim its validation or installation. Preserve any explicit diagram selection.
 5. Produce or update requested documentation or diagnosis using [documentation and reporting](references/documentation-and-reporting.md). Reconcile models, scripts, migrations and documentation within the available evidence; identify drift or unverified state rather than asserting equivalence.
 6. Apply proportionate checks described in the references and quality criteria. Report commands, environment, outcomes and limitations separately from planned scenarios. Stop dependent work when a necessary decision, permission, tool or evidence is missing.
@@ -59,21 +59,25 @@ Use `skill/diagram-engineering` for requested diagrams when available, with the 
 - [ ] Scope, sources, assumptions, authority and live-versus-repository state are explicit.
 - [ ] Technology decisions and model structures match supplied requirements and access patterns; unknowns remain visible.
 - [ ] Relationships, integrity, naming, types, indexes and concurrency are addressed where relevant without imposing relational assumptions on NoSQL.
+- [ ] Relevant data types, identifiers, access and connection patterns, lifecycle and protection decisions are justified or identified as unknown; recommendations are supported by evidence.
 - [ ] Requested SQL, ORM, migrations and documentation agree within verified scope; drift and unverified changes are disclosed.
 - [ ] Changes include proportionate compatibility, data, lock, backfill and recovery analysis; no unauthorized effects occur.
+- [ ] Relevant DBA findings distinguish observed evidence, hypotheses and unverified recoverability or availability; requested scripts state effects and execution prerequisites.
 - [ ] Diagrams and reports match their source model and contain no invented evidence or sensitive data.
 - [ ] Actual checks and limitations are distinguishable from proposed validation and example scenarios.
 
 ## Validation
 
-Review requirements traceability and assumptions; cross-check definitions, keys, cardinalities, constraints and access patterns against sources. Inspect migration ordering, effects and recovery plans; where authorized and available validate syntax and migration behavior in an isolated disposable environment using existing tools, including representative data and rollback or forward recovery. Never describe a static review as a successful live migration. Check requested diagrams against the model and disclose unrendered or unvalidated output. Check documentation and HTML interactions, accessibility, escaping and responsive behavior when tools are available. Record passed, failed, blocked and not-run checks and remaining drift or uncertainties.
+Review requirements traceability and assumptions; cross-check definitions, keys, cardinalities, constraints and access patterns against sources. Apply the proportionate checks in [design and review practices](references/design-and-review-practices.md), reporting missing evidence rather than treating an unmeasured concern as a defect or pass. Inspect migration ordering, effects and recovery plans; where authorized and available validate syntax and migration behavior in an isolated disposable environment using existing tools, including representative data and rollback or forward recovery. Never describe a static review as a successful live migration. Check requested diagrams against the model and disclose unrendered or unvalidated output. Check documentation and HTML interactions, accessibility, escaping and responsive behavior when tools are available. Record passed, failed, blocked and not-run checks and remaining drift or uncertainties.
 
 ## References
 
 - [Modeling and selection](references/modeling-and-selection.md): engine choices, modeling, integrity and access patterns.
+- [Design and review practices](references/design-and-review-practices.md): contextual design, diagnosis, ORM and access-pattern checks.
+- [DBA analysis](references/dba-analysis.md): evidence-based performance, availability and recovery diagnosis and requested scripts.
 - [Change and validation](references/change-and-validation.md): scoped implementation, ORM, migrations, data and safe verification.
 - [Documentation and reporting](references/documentation-and-reporting.md): evidence-based documentation and HTML reports.
 
 ## Examples
 
-See the bilingual [usage guide](examples/usage.md) for five illustrative scenarios and review criteria; these are not execution evidence.
+See the bilingual [usage guide](examples/usage.md) for illustrative scenarios and review criteria; these are not execution evidence.

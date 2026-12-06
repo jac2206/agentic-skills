@@ -41,6 +41,11 @@ Usa database-design en <workspace> para documentar en Markdown la base de datos 
 Usa database-design para revisar en solo lectura los modelos y migraciones de <workspace> dentro de <scope>. Entrega hallazgos respaldados, riesgos y recomendaciones sin conectarte ni modificar la base de datos.
 ```
 
+**Diagnóstico DBA con evidencia disponible**
+```text
+Usa database-design en <workspace> para analizar la evidencia disponible en <scope> sobre rendimiento, bloqueos, conexiones, backups y replicación. Distingue hipótesis de hechos y propone verificaciones; no te conectes ni ejecutes cambios en la base de datos.
+```
+
 ### Resultado esperado
 
 Un diseño, cambio local, migración, documentación o diagnóstico acorde con el prompt, con supuestos y evidencia identificados y sin efectos no autorizados.
@@ -50,6 +55,8 @@ La documentación persistente usa la ubicación existente del proyecto o, en su 
 
 - El resultado respeta la tecnología y convenciones existentes, o justifica las decisiones para un sistema nuevo.
 - Las propuestas, las comprobaciones realizadas y el estado real observado están diferenciados; se indican riesgos y límites.
+- Los tipos, restricciones, consultas y riesgos de evolución relevantes se justifican con evidencia o se señalan como desconocidos.
+- Las recomendaciones DBA distinguen evidencia disponible, hipótesis y recuperación o disponibilidad no verificadas.
 - Los cambios de archivos se limitan al alcance; ninguna migración se ejecuta por estos ejemplos.
 
 ### Estado de ejecución
@@ -93,6 +100,11 @@ Use database-design in <workspace> to document the existing database within <sco
 Use database-design to review models and migrations in <workspace> within <scope> read-only. Deliver supported findings, risks and recommendations without connecting to or changing the database.
 ```
 
+**DBA diagnosis with available evidence**
+```text
+Use database-design in <workspace> to analyze available evidence in <scope> about performance, locks, connections, backups and replication. Distinguish hypotheses from facts and propose checks; do not connect to or execute changes on the database.
+```
+
 ### Expected result
 
 A design, local change, migration, documentation or diagnosis matching the prompt, with identified assumptions and evidence and no unauthorized effects.
@@ -102,6 +114,8 @@ Persistent documentation uses the project's existing location or, if none exists
 
 - The result respects existing technology and conventions, or justifies decisions for a new system.
 - Proposals, performed checks and observed actual state are distinguished; risks and limits are stated.
+- Relevant types, constraints, queries and evolution risks are justified with evidence or identified as unknown.
+- DBA recommendations distinguish available evidence, hypotheses and unverified recovery or availability.
 - File changes stay within scope; none of these examples executes a migration.
 
 ### Execution status
