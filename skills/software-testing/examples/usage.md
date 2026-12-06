@@ -33,15 +33,15 @@ Diagnóstico con evidencia, limitaciones y opciones contextualizadas para elegir
 
 Escenario ilustrativo; no ejecutado como parte de la creación de esta Skill.
 
-### Casos de prueba en Markdown y HTML
+### Casos de prueba en Markdown
 
 En el proyecto de destino, con requisitos y criterios disponibles, ejecuta:
 
 ```text
-Usa software-testing en modo Direct para crear casos de prueba a partir de los criterios de aceptación existentes en <project-path>. Guarda los casos en Markdown y una vista HTML equivalente en la ubicación de documentación de QA del proyecto. No ejecutes pruebas ni instales dependencias.
+Usa software-testing en modo Direct para crear casos de prueba a partir de los criterios de aceptación existentes en <project-path>. Guarda los casos en Markdown en la ubicación de documentación de QA del proyecto. No ejecutes pruebas ni instales dependencias.
 ```
 
-Sustituye `<project-path>` por la ruta del proyecto. Revisa que ambos archivos contengan los mismos identificadores, pasos y resultados esperados, y que no presenten ejecuciones supuestas. Escenario ilustrativo; no ejecutado.
+Sustituye `<project-path>` por la ruta del proyecto. Revisa identificadores, datos, pasos y resultados esperados, así como las tildes y caracteres; no debe presentar ejecuciones supuestas. Solicita HTML expresamente si necesitas esa vista. Escenario ilustrativo; no ejecutado.
 
 ## English
 
@@ -72,12 +72,12 @@ A diagnosis with evidence, limitations and contextual capability choices; no exe
 
 Illustrative scenario; not executed as part of creating this Skill.
 
-### Test cases in Markdown and HTML
+### Test cases in Markdown
 
 In the target project, with requirements and criteria available, run:
 
 ```text
-Use software-testing in Direct mode to create test cases from the existing acceptance criteria in <project-path>. Save the cases in Markdown and an equivalent HTML view in the project's QA documentation location. Do not run tests or install dependencies.
+Use software-testing in Direct mode to create test cases from the existing acceptance criteria in <project-path>. Save the cases in Markdown in the project's QA documentation location. Do not run tests or install dependencies.
 ```
 
-Replace `<project-path>` with the project path. Check that both files contain the same identifiers, steps and expected results, and do not present assumed executions. Illustrative scenario; not executed.
+Replace `<project-path>` with the project path. Check identifiers, data, steps and expected results, as well as accented and other characters; do not present assumed executions. Explicitly request HTML if that view is needed. Illustrative scenario; not executed.

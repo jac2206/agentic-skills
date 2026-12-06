@@ -4,7 +4,7 @@ description: >
   Diagnose, plan, design, execute and report software testing across stacks with
   traceable cases, evidence-based gates and authorized automation.
 metadata:
-  version: "1.2.0"
+  version: "2.0.0"
 ---
 
 # Software Testing
@@ -29,7 +29,7 @@ An accessible target or educational scenario and testing intent. Optional: scope
 
 ## Outputs
 
-By default return a read-only diagnosis and prioritized recommendations. When the user requests test cases without choosing a format, deliver both editable Markdown case definitions and a corresponding offline HTML view; do not ask which of those formats to use. An explicit format or output restriction overrides this default. A request to create cases authorizes only the requested artifacts within the permitted destination, not installation, test execution or product changes. Depending on scope and authorization, also deliver strategy, traceability, automation, separate execution records, defects, gates, and JSON, CSV, XLSX or Azure Test Plans import files. State actual checks, proposals, limitations, evidence, paths and effects. For Automatic consumers return status `complete`, `partial` or `blocked`, scope, artifacts, checks, evidence, blockers and next actions; a handoff grants no additional authority.
+By default return a read-only diagnosis and prioritized recommendations. When the user requests test cases without specifying a format, deliver editable Markdown definitions. Do not ask whether to create HTML; create an HTML case view or report only when explicitly requested or already included in the caller's defined scope. An explicit format or output restriction takes precedence. A request to create cases authorizes only the requested artifacts within the permitted destination, not installation, test execution or product changes. Depending on scope and authorization, also deliver strategy, traceability, automation, separate execution records, defects, gates, and JSON, CSV, XLSX or Azure Test Plans import files. State actual checks, proposals, limitations, evidence, paths and effects. For Automatic consumers return status `complete`, `partial` or `blocked`, scope, artifacts, checks, evidence, blockers and next actions; a handoff grants no additional authority.
 
 ## Workflow
 
@@ -38,7 +38,7 @@ By default return a read-only diagnosis and prioritized recommendations. When th
 3. Use sourced requirements and criteria; consume `skill/requirements-engineering` outputs when available and hand off refinement when requested. Map cases and runs using the [case contract](references/cases-and-traceability.md). Identify unmapped items and unknowns.
 4. Select relevant techniques, existing tools, risk, data, environment, fixtures, isolation, cleanup and measurable gates. Follow [testing practices](references/testing-practices.md). Before any load execution require explicit authorization, a confirmed safe environment, workload, duration, stop conditions and limits; otherwise plan only.
 5. With appropriate authorization prepare or execute tests. Inspect effects, credentials and destructive operations. Keep case definitions separate from run records. Record actual commands, versions, scope, environment, time, exit status, limitations and sanitized evidence. Report failed, blocked, skipped and not-run separately. Describe defects with reproduction and evidence; do not assert an unverified cause.
-6. Produce requested artifacts using [reporting and export](references/reporting-and-export.md), the [case template](templates/test-case.md), [run template](templates/test-run.md) and [offline report scaffold](templates/report.html). For the default case deliverables, make Markdown the source of truth and create an HTML representation of those same cases, including full steps and expected outcomes; reconcile both after changes. Reconcile totals, denominators, trace links and gate decisions. Validate interactions as feasible; distinguish planned checks from executed checks.
+6. Produce requested artifacts using [reporting and export](references/reporting-and-export.md), the [case template](templates/test-case.md), [run template](templates/test-run.md) and, for requested HTML, the [offline report scaffold](templates/report.html). Make Markdown the source of truth when delivering both formats and reconcile their content. Validate UTF-8 and inspect saved text for corrupted characters. Reconcile totals, denominators, trace links and gate decisions. Validate interactions as feasible; distinguish planned checks from executed checks.
 
 ## Rules and constraints
 
@@ -47,7 +47,7 @@ By default return a read-only diagnosis and prioritized recommendations. When th
 - Redact secrets and personal data. Network and state-changing tests require applicable authorization; isolate environments and record cleanup. Never run uninspected project commands.
 - No remote Azure DevOps integration. Verify current official import documentation before generating a manual import file, validate destination fields and disclose unmapped information.
 - Temporary reports belong in an owned temporary location outside the target. Persistent QA or CI artifacts require an authorized destination and retention policy. Do not silently delete evidence or overwrite runs.
-- Reuse `skill/ui-ux-design-system` JAC guidance and `skill/code-review` visual language when available; the local scaffold works without sibling installation. References do not install or execute components.
+- For requested HTML use the local scaffold's dark JAC semantic colors and `skill/code-review` visual language; reuse `skill/ui-ux-design-system` guidance when available. Honor an explicit alternative theme. The scaffold works without sibling installation; references do not install or execute components.
 
 ## Quality criteria
 
@@ -55,7 +55,9 @@ By default return a read-only diagnosis and prioritized recommendations. When th
 - [ ] Definitions and runs are separate, uniquely identified and traceable or marked unmapped.
 - [ ] Cases describe individually verifiable scenarios with concrete actions and observable expectations; proposed or unknown behavior is identified.
 - [ ] Automated tests and performance plans follow applicable project conventions and the relevant testing practices.
-- [ ] Default case deliverables include consistent Markdown and HTML, unless the caller selected a different format or restricted the output.
+- [ ] Default case deliverables are Markdown; any requested HTML is consistent with its Markdown source and uses the requested identity.
+- [ ] Cases contain actionable steps, observable expected results, priority and safe reproducible data or explicitly identified gaps.
+- [ ] Saved output preserves the requested language and characters; encoding defects are corrected or reported.
 - [ ] Metrics, charts and gates have sources, denominators and visible unknowns.
 - [ ] Load runs have explicit authorization, a safe environment, workload, limits and stop criteria.
 - [ ] Exports disclose losses and Azure values are validated against the destination.
