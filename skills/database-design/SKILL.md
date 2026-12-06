@@ -1,4 +1,4 @@
-﻿---
+---
 name: database-design
 description: >
   Select, design, evolve, review and document databases and data models across

@@ -265,7 +265,10 @@ def validate_repository(root):
                 continue
             try:
                 require(path.resolve().is_relative_to(path.parent.absolute()), "Entry point escapes its package")
-                content = path.read_text(encoding="utf-8-sig")
+                content = path.read_text(encoding="utf-8" if kind == "skill" else "utf-8-sig")
+                if kind == "skill":
+                    require(not content.startswith("\ufeff"),
+                            "Skill entry point must use UTF-8 without a byte order mark (BOM)")
                 data = load_yaml(content) if kind == "workflow" else frontmatter(content)
                 check_metadata(data, kind, path.parent.name)
                 if kind == "workflow":

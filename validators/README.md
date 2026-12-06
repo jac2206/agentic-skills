@@ -36,7 +36,9 @@ or unavailable tooling. Paths and findings appear in the console.
   Reject legacy `WORKFLOW.md` entries rather than silently skipping them.
 - Preserve the existing Skill profile and directory/name differences, including
   `skills/presentations/` declaring `html-presentations`. Validate name,
-  description and version when declared. Do not infer Skill dependencies from prose.
+  description and version when declared. Require Skill entry points to use UTF-8
+  without a byte order mark (BOM) for host discovery compatibility; this does not
+  guarantee discovery in every host. Do not infer Skill dependencies from prose.
 - Check the seven common agent fields under profile `1.0`, workflow fields under
   profile `2.0`, duplicate identities, required reference resolution and cycles.
 - Parse YAML safely and reject duplicate/non-string keys, tags, anchors, aliases

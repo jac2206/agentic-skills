@@ -155,6 +155,11 @@ class RepositoryTests(unittest.TestCase):
         self.write("workflows/review/workflow.yaml", validator.yaml.safe_dump(workflow()))
         self.assertEqual(self.report().errors, [])
 
+    def test_skill_entry_point_rejects_utf8_bom(self):
+        path = self.root / "skills/presentations/SKILL.md"
+        path.write_bytes(b"\xef\xbb\xbf" + path.read_bytes())
+        self.assertTrue(any("byte order mark (BOM)" in e for e in self.report().errors))
+
     def test_validation_does_not_write_files(self):
         self.write("workflows/review/workflow.yaml", validator.yaml.safe_dump(workflow()))
         before = {p.relative_to(self.root): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
