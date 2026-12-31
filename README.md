@@ -53,6 +53,7 @@ agentic-skills/
 │   ├── backend-documentation/
 │   ├── code-review/
 │   ├── database-design/
+│   ├── devops-deployment/
 │   ├── diagram-engineering/
 │   ├── presentations/                # Declared Skill name: html-presentations
 │   ├── project-documentation-blueprint/
@@ -177,7 +178,7 @@ For example, install the UI/UX Skill globally from this checkout:
 npx skills add . --skill ui-ux-design-system --agent codex --global --copy
 ```
 
-Replace `architecture-documentation` with a Skill name such as `agent-factory`, `agentic-project-setup`, `application-security-review`, `architecture-documentation`, `backend-documentation`, `code-review`, `diagram-engineering`, `html-presentations`, `project-documentation-blueprint`, `requirements-engineering`, `spec-driven-development`, `software-architecture-design`, `software-testing`, `ui-ux-design-system`, or `skill-factory`. The `presentations/` directory declares the Skill name `html-presentations` in its frontmatter.
+Replace `architecture-documentation` with a Skill name such as `agent-factory`, `agentic-project-setup`, `application-security-review`, `architecture-documentation`, `backend-documentation`, `code-review`, `devops-deployment`, `diagram-engineering`, `html-presentations`, `project-documentation-blueprint`, `requirements-engineering`, `spec-driven-development`, `software-architecture-design`, `software-testing`, `ui-ux-design-system`, or `skill-factory`. The `presentations/` directory declares the Skill name `html-presentations` in its frontmatter.
 
 Diagram Engineering bundles adapted scripts, icon references and visual examples
 from Architecture Documentation. It can be installed independently, including
@@ -309,6 +310,7 @@ criteria, and execution status. They describe the same task and authority bounda
 | [backend-documentation](skills/backend-documentation/SKILL.md) | Documents implemented backend behavior and use-case flows from source evidence. | [Guide and prompt](skills/backend-documentation/examples/usage.md) |
 | [code-review](skills/code-review/SKILL.md) | Reviews local changes, branches or modules with evidence, alignment scores, temporary offline HTML, exported decisions and manual commit advice. | [Guide and prompt](skills/code-review/examples/usage.md) |
 | [database-design](skills/database-design/SKILL.md) | Selects, designs, evolves, reviews and documents databases with scoped effects and evidence. | [Guide and prompts](skills/database-design/examples/usage.md) |
+| [devops-deployment](skills/devops-deployment/SKILL.md) | Designs and improves scoped CI/CD, infrastructure, deployment and operational readiness across platforms. | [Guide and prompt](skills/devops-deployment/examples/usage.md) |
 | [diagram-engineering](skills/diagram-engineering/SKILL.md) | Selects, creates, improves and validates thirteen technical diagram types in Mermaid and editable Draw.io, with local collision checks and AWS/Azure/Google Cloud/IBM guidance. | [Guide and prompt](skills/diagram-engineering/examples/usage.md) |
 | [html-presentations](skills/presentations/SKILL.md) | Creates self-contained HTML slide decks with presentation controls and visual guidance. | [Guide and prompt](skills/presentations/examples/usage.md) |
 | [project-documentation-blueprint](skills/project-documentation-blueprint/SKILL.md) | Turns project evidence into a visual, navigable HTML Blueprint. | [Guide and prompt](skills/project-documentation-blueprint/examples/usage.md) |
