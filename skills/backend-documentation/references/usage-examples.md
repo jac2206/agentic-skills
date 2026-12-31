@@ -16,11 +16,18 @@ objects, repository, and event publisher.
 Document only the fields and status or error contracts confirmed by validators,
 implementation, schemas, or tests.
 
-Generate the use-case flow diagram showing the actual execution path, including
+By default, show the actual execution path in a Mermaid diagram, including
 authentication, validation, order creation, persistence, event publication, and
-the final response when those behaviors are confirmed by the implementation.
+the final response when confirmed by the implementation. Honor a user request to
+omit the diagram or use another format; otherwise follow a local template that
+omits diagrams and applicable project diagram format conventions.
 
 Link the use case from `docs/main.md` and omit sections for components not present.
+
+When creating a new document without a local or explicitly selected template,
+start from the bundled template and replace its fictional flow with this use
+case's evidenced steps. If the user asks to omit diagrams, or a local template
+omits them and the user gives no override, deliver the trace without a diagram.
 
 ### Example 2 — Missing evidence
 

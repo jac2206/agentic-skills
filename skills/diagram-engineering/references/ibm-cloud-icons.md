@@ -1,7 +1,7 @@
 # IBM Cloud icons and boundaries
 
 Read for IBM Cloud infrastructure or deployment views. Apply the entry point's
-single-attempt rule to editor/render checks. Source inspection is separate from
+bounded rendering rule to editor/render checks. Source inspection is separate from
 opening a diagram. No IBM icon pack or rendered IBM example is bundled here.
 
 ## Sources and selection

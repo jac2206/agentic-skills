@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guard Draw.io/Mermaid rendering with a persistent one-attempt task record.
+"""Guard Draw.io/Mermaid rendering with a persistent bounded task record.
 
 Python 3.10+ and the standard library only. Mermaid CLI, when used, remains an
 external installed tool with its own Node.js requirement. Nothing is installed.
@@ -15,6 +15,7 @@ import subprocess
 import sys
 
 SCRIPT_DIRECTORY = Path(__file__).resolve().parent
+MAX_ATTEMPTS_PER_FILE = 5
 
 
 def execute_process(command):
@@ -102,8 +103,8 @@ def render_once(*, tool, input, output, attempt_record, mermaid_cli=None,
             raise ValueError("invalid attempt history; no renderer launched")
         if any(a["status"] != "passed" for a in attempts):
             return {"code": 3, "status": "not run", "reason": f"{tool} already failed or was interrupted in this task; no retry"}
-        if any(Path(a["input"]).resolve() == source for a in attempts):
-            return {"code": 3, "status": "not run", "reason": "this file already had its one rendering attempt"}
+        if sum(Path(a["input"]).resolve() == source for a in attempts) >= MAX_ATTEMPTS_PER_FILE:
+            return {"code": 3, "status": "not run", "reason": "this file reached its five-attempt limit for this renderer"}
         if preview.exists():
             raise ValueError("preview destination already exists; choose a fresh output before attempting")
         attempt = {"input": str(source), "output": str(preview), "status": "started", "started": timestamp()}

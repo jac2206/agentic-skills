@@ -30,8 +30,9 @@ conflictos e incógnitas; no inventes comportamiento ni cambies código de la ap
 ### Resultado esperado
 
 Una visión general y un documento de caso de uso sustentados y enlazados de forma
-consistente. Se incluye o actualiza el diagrama cuando la Skill y las convenciones
-del proyecto lo requieren.
+consistente. Por defecto se incluye un diagrama Mermaid; se respeta una petición
+explícita de omitirlo u otra plantilla local que no lo incluya. Para documentos
+nuevos sin plantilla local, se usa la plantilla incluida y se adapta a la evidencia.
 
 ### Criterios de revisión
 
@@ -70,8 +71,10 @@ and unknowns; do not invent behavior or change application code.
 
 ### Expected result
 
-An evidence-based overview and use-case document, linked consistently. Include or
-update the flow diagram when the Skill and project conventions call for one.
+An evidence-based overview and use-case document, linked consistently. Include a
+Mermaid flow diagram by default; respect an explicit request to omit it or a local
+template that excludes it. For new documents without a local template, use the
+bundled template and adapt it to the evidence.
 
 ### Review criteria
 

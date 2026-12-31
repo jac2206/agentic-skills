@@ -48,9 +48,11 @@ Dos vistas seleccionadas, cada una con `.mmd` y `.drawio`, más un registro brev
 de evidencia, íconos, validaciones y limitaciones. Cada pareja representa el
 mismo modelo; las vistas de componentes y secuencia responden preguntas distintas.
 Las comprobaciones de renderizado no disponibles se declaran sin afirmar éxito.
-Si se autoriza una vista previa en otro encargo, cada archivo tiene un intento
-por renderizador. Tras el primer fallo de Draw.io o Mermaid, no se vuelve a
-intentar esa herramienta durante el encargo; continúan los controles estáticos.
+Si se autoriza renderizar en otro encargo, cada archivo admite hasta cinco
+intentos por renderizador para vistas previas, correcciones y exportaciones
+solicitadas, siempre con destinos nuevos. Tras el primer fallo de Draw.io o
+Mermaid, no se vuelve a intentar esa herramienta durante el encargo; continúan
+los controles estáticos.
 
 ### Criterios de revisión
 
@@ -143,9 +145,10 @@ Two selected views, each with `.mmd` and `.drawio`, plus a concise evidence, ico
 validation and limitation record. Each pair represents the same model; component
 and sequence views answer different questions. Unavailable rendering checks are
 disclosed without claiming success.
-If a preview is authorized in another task, each file gets one attempt per
-renderer. After the first Draw.io or Mermaid failure, that tool is not attempted
-again during the task; static checks continue.
+If rendering is authorized in another task, each file gets up to five attempts
+per renderer for previews, corrections and requested exports, always using fresh
+destinations. After the first Draw.io or Mermaid failure, that tool is not
+attempted again during the task; static checks continue.
 
 ### Review criteria
 

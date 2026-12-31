@@ -85,6 +85,21 @@ Before delivery, compare nodes and edges in the two component formats. Differenc
 
 ## Validation
 
+After a successful preview, correct supported issues, repeat static checks and
+inspect a new preview of the corrected source. Limit exports to five per source
+per task, including requested PNG, SVG or PDF exports. Use a fresh destination
+for each invocation; existing outputs are refused. Stop after any exporter failure
+or timeout. Report visual review as not performed if the final corrected source
+cannot be inspected. The limit is an instruction for the caller, not an enforced
+task-wide counter. The existence check is not an atomic reservation: do not run
+concurrent exports to the same destination. Do not claim a format or DPI without
+verifying the output.
+
+To exercise the exporter with mocked processes and filesystem results, run
+`py -3 -B -m unittest discover -s skills/architecture-documentation/scripts -p 'test_*.py' -v`
+from the library root (use `python3` on macOS/Linux). These tests do not run
+Draw.io or verify rendered image quality.
+
 Parse the document with a standard XML parser. Then check:
 
 1. The root and required Draw.io structure exist.

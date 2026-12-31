@@ -48,11 +48,6 @@ def main() -> int:
     if not args.input.is_file():
         print(f"ERROR: Draw.io file not found: {args.input}", file=sys.stderr)
         return 2
-    executable = find_drawio()
-    if not executable:
-        print("BLOCKED: diagrams.net Desktop CLI was not found; set DRAWIO to its executable path.", file=sys.stderr)
-        return 3
-
     extension, options = {
         "preview": ("png", ["-x", "-f", "png", "-s", "2"]),
         "final": ("png", ["-x", "-f", "png", "-s", "4.17", "-b", "15"]),
@@ -60,6 +55,16 @@ def main() -> int:
         "pdf": ("pdf", ["-x", "-f", "pdf", "--crop"]),
     }[args.mode]
     output = args.output or args.input.with_suffix(f".{extension}")
+    if output.suffix.lower() != f".{extension}":
+        print(f"ERROR: output must use the .{extension} extension for {args.mode} mode.", file=sys.stderr)
+        return 2
+    if output.exists() or output.is_symlink():
+        print(f"ERROR: output already exists; choose a fresh path: {output}", file=sys.stderr)
+        return 2
+    executable = find_drawio()
+    if not executable:
+        print("BLOCKED: diagrams.net Desktop CLI was not found; set DRAWIO to its executable path.", file=sys.stderr)
+        return 3
     output.parent.mkdir(parents=True, exist_ok=True)
     command = [executable, *options, "-o", str(output), str(args.input)]
     try:
@@ -73,7 +78,7 @@ def main() -> int:
     except subprocess.TimeoutExpired:
         print(
             f"BLOCKED: Draw.io export exceeded {EXPORT_TIMEOUT_SECONDS}s. "
-            "Close any hung Draw.io export and retry one diagram at a time.",
+            "Stop using the exporter for this task and report the blocked review.",
             file=sys.stderr,
         )
         return 3

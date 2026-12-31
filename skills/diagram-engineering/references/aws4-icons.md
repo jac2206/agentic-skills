@@ -1,7 +1,7 @@
 # AWS4 icon guidance for Draw.io
 
 Incorporated from Architecture Documentation 1.8.13. Apply this Skill's local
-checker and single-attempt policy: after one editor/renderer failure, skip later
+checker and bounded rendering policy: after one editor/renderer failure, skip later
 opening/rendering steps for that tool during the task. Do not retry for icons.
 
 Use this reference when creating or reviewing an AWS infrastructure diagram in Draw.io. An icon style is a rendering instruction, not evidence that a service is deployed.

@@ -7,7 +7,7 @@ description: >
   logic, persistence, integrations, infrastructure, and execution flows without
   inventing behavior.
 metadata:
-  version: "1.1.3"
+  version: "2.0.0"
 ---
 
 # Backend Documentation
@@ -28,10 +28,10 @@ documentation conventions, templates, and terminology rather than imposing a
 fixed project structure.
 
 For every documented use case, reconstruct and document its actual execution
-flow. Include a Mermaid diagram when the project's template or convention calls
-for one. If no local template or diagram convention exists, include a diagram
-when it materially clarifies meaningful steps, decisions, or side effects. Follow
-an existing template that omits diagrams.
+flow. By default, include a Mermaid flow diagram supported by implementation
+evidence. Honor an explicit user request to omit it or use another format; absent
+such a request, follow a project-local template that omits diagrams. Do not ask
+the user to choose a template or diagram format when these defaults suffice.
 
 ## Purpose
 
@@ -172,20 +172,21 @@ The Skill should produce:
     before writing.
   - The local template belongs to the analyzed project; never copy it into this
     Skill.
-  - The bundled `templates/use-case-document.md` is an optional starter, not the
-    default. Use it only when the user or project explicitly selects it, and never
-    in place of a project-local template.
+  - Honor an explicitly selected template. Otherwise use a project-local template
+    when present; for a new use-case document without one, use the bundled
+    [use-case template](templates/use-case-document.md), adapted to the evidence
+    and existing project conventions. Preserve existing documents during updates.
 
 ### Flow diagrams
 
-- A Mermaid flow diagram for each documented use case when the project's local
-  template or documentation convention calls for one. If no local template or
-  diagram convention exists, add a diagram only when it materially clarifies a
-  meaningful execution flow. Follow an existing template that omits diagrams.
+- By default, a Mermaid flow diagram for each documented use case. An explicit
+  user request may omit the diagram or select another format. In the absence of
+  such a request, follow a project-local template that omits diagrams and respect
+  any project diagram format convention.
   - The diagram must be generated from the actual implementation.
   - It must represent the execution path of the use case.
-  - It must follow the visual and structural conventions defined by the project's
-    local documentation template.
+  - It must follow applicable visual and structural conventions in the selected
+    template and the project.
   - It must be updated whenever the implementation flow changes.
 
 ### Change summary
@@ -206,8 +207,9 @@ Execute the following process:
   documentation structure.
 - Locate the project's general overview, documentation roots, existing use-case
   files, local templates or representative documents, and naming conventions.
-- Treat paths such as `docs/main.md` or `docs/use-case/template.md` only as
-  possible conventions, not assumptions.
+- Treat `docs/main.md` as the general overview output contract, not evidence that
+  the file already exists. Discover use-case locations and template filenames
+  from the project rather than assuming paths such as `docs/use-case/template.md`.
 - If a local use-case template exists, read it completely enough to understand
   its required structure, expected detail, diagram conventions, and examples.
 
@@ -325,22 +327,23 @@ Create or minimally edit `docs/main.md` according to the existing project style.
 Create or minimally edit one document per confirmed use case under the discovered
 directory and naming convention.
 
-If a local template exists:
+If an explicitly selected or project-local template exists:
 
 - Read it before generating the document.
-- Treat it as the authoritative structural contract for the project.
+- Follow its structure, subject to explicit user overrides.
 - Follow its sections, formatting, examples, Mermaid conventions, and expected
   level of detail.
 - Do not replace or redesign the template.
 
-If no template exists:
+If no template exists and a new document is needed:
 
-- Infer the structure from representative existing documents.
-- Use a minimal structure appropriate for the project's documentation style.
-- Generate a flow diagram when the use case has meaningful execution steps,
-  decisions, dependencies, or integrations.
-- Do not apply the bundled `templates/use-case-document.md` unless the user or
-  project explicitly selects it.
+- Use the bundled `templates/use-case-document.md` as a starting point.
+- Adapt it to representative existing documents and the project's style.
+- Remove illustrative content and unsupported sections; include only confirmed
+  behavior or clearly labeled unknowns.
+
+When updating an existing document, retain its useful established structure and
+make targeted changes rather than replacing it with the bundled template.
 
 Use only applicable sections.
 
@@ -382,14 +385,13 @@ derived from schemas, tests, or actual code.
 
 ### 7. Generate the flow diagram
 
-Generate or update a Mermaid diagram when the project template or documentation
-convention calls for one. If no local template or diagram convention exists, use
-a Mermaid diagram when it materially clarifies meaningful execution steps,
-decisions, dependencies, or side effects. Follow an existing template that omits
-diagrams.
+Generate or update a Mermaid flow diagram by default. Honor an explicit user
+request to omit the diagram or use another format. Otherwise follow a local
+template that omits diagrams, and use the project's diagram format convention
+when one exists. Keep simple flows concise and disclose unsupported portions.
 
 The diagram must be derived from the evidence map created during implementation
-analysis.
+analysis. Apply the remaining diagram steps only when a diagram is included.
 
 #### Diagram construction
 
@@ -476,7 +478,8 @@ or connection conventions, follow them exactly.
 
 Do not replace project-specific Mermaid conventions with a generic Mermaid style.
 
-When no local convention exists:
+When no local convention exists, use the bundled template's Mermaid guide as a
+starting point, adapting its illustrative flow to the implementation:
 
 - Use readable Mermaid syntax.
 - Group components by meaningful responsibility.
@@ -553,14 +556,11 @@ The Skill must:
 - Inspect existing documentation before modifying it.
 - Preserve valid documentation and make minimal targeted updates.
 - Respect the existing `docs/` organization and avoid unnecessary file moves.
-- Discover and use the analyzed project's local template or documentation
-  convention when generating use-case documents.
-- Treat a local documentation template as the structural contract for the
-  generated document.
-- Generate a flow diagram when the local template or documentation convention
-  calls for one, or when no local template or diagram convention exists and a
-  diagram materially clarifies the execution flow.
-- Follow an existing template that omits diagrams.
+- Honor an explicitly selected template; otherwise use the project's local
+  template or the bundled template for new documents when none exists.
+- Respect project documentation conventions and preserve existing documents.
+- Generate a flow diagram by default; respect explicit user overrides and a local
+  template that omits diagrams when there is no explicit user override.
 - Derive every diagram from the implementation evidence map.
 - Keep the diagram synchronized with the documented execution flow.
 - Include only sections, branches, components, and diagrams that apply to the
@@ -583,8 +583,8 @@ The Skill must not:
 - Claim that an architecture or security guarantee exists without implementation
   evidence.
 - Add diagrams merely for visual decoration.
-- Omit a required flow diagram when the project's documentation template defines
-  one.
+- Omit a default or locally required flow diagram without a user override or a
+  project-local template that excludes it.
 - Simplify a documented flow in a way that removes meaningful business,
   persistence, integration, validation, or error behavior.
 
@@ -603,11 +603,11 @@ The Skill must not:
   documentation generation.
 - Keep generated documentation proportional to the evidence and complexity of the
   backend.
-- Do not require a specific documentation directory or template filename.
+- Except for the `docs/main.md` overview contract, do not require a specific
+  documentation directory or template filename.
 - Do not require a specific architecture or framework.
-- Respect the project's Mermaid conventions and existing template structure. If
-  there is no local template or diagram convention, use Mermaid only when it
-  materially clarifies the execution flow.
+- Respect applicable project diagram conventions and existing template structure;
+  use Mermaid by default when no other format is selected.
 
 ## Tools
 
@@ -670,13 +670,12 @@ The result is valid when:
       convention were respected.
 - [ ] The general document links to the actual use-case documentation and its index
       is consistent.
-- [ ] Every use case contains a flow diagram when its local template or convention
-      calls for one, or when no such contract exists and a diagram materially
-      clarifies the flow.
+- [ ] Every use case has a flow diagram by default, unless the user requests its
+      omission or an applicable project-local template excludes it.
 - [ ] Every flow diagram reflects the actual implementation path.
 - [ ] Diagram nodes and relationships are supported by implementation evidence.
-- [ ] Meaningful validations, decisions, integrations, persistence operations,
-      events, and error paths are represented when they exist.
+- [ ] When a diagram is included, meaningful validations, decisions, integrations,
+      persistence operations, events, and error paths are represented when evidenced.
 - [ ] Mermaid follows the project's local visual and structural conventions when
       such conventions exist.
 - [ ] The prose and diagram describe the same execution flow.
@@ -708,7 +707,8 @@ Before returning the result:
    integrations, and dependencies can be traced to evidence or are explicitly
    unresolved.
 
-6. Verify that every use case requiring a flow diagram contains a Mermaid diagram.
+6. Verify that each use case has the default diagram or a documented applicable
+   omission, and that its format follows the user request or project convention.
 
 7. Verify that every Mermaid diagram reflects the actual implementation flow.
 

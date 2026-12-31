@@ -86,7 +86,7 @@ Some versions/grammars need DOM facilities even during parsing; a missing DOM is
 a tooling failure, not evidence that the diagram is invalid. Do not invent a
 regex-based syntax validator or install a package silently.
 
-If Mermaid CLI is already available, invoke the single-attempt guard:
+If Mermaid CLI is already available, invoke the bounded render guard:
 
 ```sh
 python3 <skill-directory>/scripts/render_diagram.py --tool mermaid --input docs/diagrams/<view>.mmd --output <temporary-preview-directory>/<view>.svg --attempt-record <task-scratch-directory>/render-attempts.json
@@ -327,10 +327,12 @@ The guard enforces a 100-second outer process deadline; it never
 retries. Its exit `0` means a nonempty preview was produced, `1` an attempt failed,
 `2` bad arguments/record/preconditions, and `3` an attempt was skipped.
 
-Reuse the same task-wide record for **both** renderers. A file is rendered at
-most once; after any discovery/startup/export failure or interruption, every
-later attempt for that renderer is skipped, including other files. Successful
-exports permit other selected files once each. A lock prevents concurrent calls;
+Reuse the same task-wide record for **both** renderers. Each source file gets at
+most five attempts per renderer, including previews, corrected versions and
+requested PNG, SVG or PDF exports. Each attempt needs a fresh output path; the
+guard never overwrites an existing destination. After any discovery/startup/export
+failure or interruption, every later attempt for that renderer is skipped,
+including other files. A lock prevents concurrent calls;
 an interrupted attempt/lock blocks further launches until explicitly reviewed.
 Do not bypass the guard by calling `render_drawio.py`/`mmdc` directly, switch
 backends or reset the record after failure. If the current task already has a
@@ -342,10 +344,13 @@ No project upload or dependency installation is performed.
 
 Record editor/version and whether the actual file opened/imported. An exporter
 success with an inspected preview is rendering evidence, not proof that every
-object was edited successfully. Inspect visible glyphs, separate labels, grouping,
+object was edited successfully. Inspect for blank icons and clipped labels, visible
+glyphs, separate labels, grouping,
 arrowheads/cardinalities, order, alignment, boundary titles, spacing, overlaps,
-route crossings and legibility at normal zoom and fit-to-page scale. Repair and
-repeat static checks within scope; do not rerender a file automatically. If no editor/renderer works, report editor compatibility and
+route crossings, confusing routes, proportions and legibility at normal zoom and
+fit-to-page scale. Repair and repeat static checks within scope, then render and
+inspect the corrected source within the attempt limit. Report a visual check as
+not run if the corrected result cannot be inspected. If no editor/renderer works, report editor compatibility and
 visual validation as `not run`, even when syntax/structural checks pass.
 
 ### 7. Delivery record

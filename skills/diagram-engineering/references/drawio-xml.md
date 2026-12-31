@@ -1,7 +1,7 @@
 # Draw.io XML authoring and validation
 
 Incorporated from Architecture Documentation 1.8.13 and adapted for selected
-diagram views. Use the local scripts and single-attempt rendering policy in
+diagram views. Use the local scripts and bounded rendering policy in
 [authoring and validation](authoring-and-validation.md). No architecture document
 or additional infrastructure view is implied by a diagram-only request.
 
@@ -120,7 +120,7 @@ py -3 '<skill-directory>/scripts/render_diagram.py' --tool drawio --input 'docs/
 Replace placeholders and use `python3` instead of `py -3` on macOS/Linux. Python
 checks/export and the attempt guard all use the standard library. Node.js is not
 needed for Draw.io; an external Mermaid CLI has its own runtime requirements.
-Call the guard once per selected file, reusing one task-wide attempt record for
+Call the guard with a fresh output for each attempt, reusing one task-wide attempt record for
 Draw.io and Mermaid. After a renderer fails or cannot start, do not attempt it
 again on another file, with another executable or outside the guard. Do not call
 the Python backend directly. A prior failure in the current task already consumes

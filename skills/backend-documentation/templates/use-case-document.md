@@ -1,7 +1,7 @@
 # Use Case: [Use Case Name]
 
-> Optional starter template. Use only when the project or user selects it; a
-> project-local template takes precedence. All sections, values, errors, and the
+> Default starter for new use-case documents when no project-local or explicitly
+> selected template exists. All sections, values, errors, and the
 > sample diagram below are illustrative placeholders, not facts about a backend.
 > Remove anything that does not apply and include only implementation-backed
 > behavior.

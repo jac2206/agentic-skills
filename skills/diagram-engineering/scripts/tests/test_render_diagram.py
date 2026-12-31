@@ -51,13 +51,32 @@ class RenderGuardTests(WorkspaceTestCase):
         self.assertTrue(attempt["started"] and attempt["finished"])
         self.assertFalse(self.record.with_name("attempts.json.lock").exists())
 
-    def test_same_file_cannot_be_rendered_twice(self):
-        self.run_guard()
+    def test_same_file_can_render_formats_and_corrections_with_a_five_attempt_limit(self):
+        for name in ("first.png", "first.svg", "first.pdf", "corrected.png", "corrected-again.png"):
+            self.assertEqual(self.run_guard(output=self.workspace / name)["status"], "passed")
+        self.assertEqual(len(json.loads(self.record.read_text(encoding="utf-8"))["tools"]["drawio"]), 5)
         original = self.record.read_bytes()
-        result = self.run_guard(output=self.workspace / "another.png")
+        result = self.run_guard(output=self.workspace / "sixth.png")
         self.assertEqual(result["code"], 3)
-        self.assertEqual(len(self.commands), 1)
+        self.assertEqual(len(self.commands), 5)
         self.assertEqual(self.record.read_bytes(), original)
+
+    def test_failure_after_success_blocks_further_attempts(self):
+        self.assertEqual(self.run_guard()["status"], "passed")
+        failure = Mock(return_value={"code": 1, "stderr": "simulated failure"})
+        self.assertEqual(self.run_guard(output=self.workspace / "failed.svg", execute=failure)["status"], "failed")
+        self.assertEqual(self.run_guard(output=self.workspace / "blocked.pdf")["code"], 3)
+        self.assertEqual(self.run_guard(input=self.second)["code"], 3)
+        self.assertEqual(len(self.commands), 1)
+        failure.assert_called_once()
+
+    def test_successful_preview_is_never_overwritten(self):
+        self.assertEqual(self.run_guard()["status"], "passed")
+        original = self.source.with_suffix(".png").read_bytes()
+        with self.assertRaises(ValueError):
+            self.run_guard()
+        self.assertEqual(self.source.with_suffix(".png").read_bytes(), original)
+        self.assertEqual(len(self.commands), 1)
 
     def test_success_allows_another_file_with_same_renderer(self):
         self.run_guard()

@@ -6,7 +6,7 @@ description: >
   and a native Archify architecture diagram when the
   Archify Skill is installed.
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 
 # Architecture Documentation
@@ -55,6 +55,7 @@ Save artifacts under the project's established documentation location; use `docs
 - When a cloud recommendation is selected, one separate infrastructure file per selected provider: `aws-infrastructure.drawio`, `google-cloud-infrastructure.drawio`, `azure-infrastructure.drawio`, or a descriptive provider-specific filename for another provider.
 - `current-deployment.drawio` when a separate current-hosting view is requested or useful and supported by evidence, including when no cloud recommendation is selected.
 - If Archify is installed, its native candidate JSON, standalone HTML, and workflow receipt/summary when produced. Prefer the finalized HTML. If its CLI cannot run, use only a shell-unavailable fallback explicitly documented by the installed Archify Skill and label the result as a fallback, not finalized.
+- When requested, rendered PNG, SVG or PDF exports may supplement editable Draw.io sources, subject to the installed exporter. Report unsupported or failed exports without claiming a resolution or DPI that was not verified.
 
 Treat requests for complete, comprehensive, or system-wide architecture documentation as a request for this complete package by default. Do not require the user to enumerate the standard artifacts. A diagram-only request remains limited to the diagram explicitly requested. When the user names multiple cloud providers, create one separate infrastructure Draw.io per provider; retain one cloud-agnostic component view.
 
@@ -140,7 +141,7 @@ Reuse an explicit request, prior answer, or a calling agent/workflow's supplied 
 3. Check Mermaid syntax and compare its components and relationships with the component Draw.io and document.
 4. Check the cloud decision against prior instructions: no default provider, no proposal when declined, and no repeated question when already resolved. Confirm any selected infrastructure view is distinct from the component map and proposals are labeled; preserve evidence of existing hosting.
 5. Check artifact links and locations. For a complete package, confirm the document and both component diagrams exist, plus a separate infrastructure diagram for each selected provider. A declined proposal is not a missing artifact.
-6. Do not launch Draw.io Desktop just to validate a generated diagram. If the user asks for a rendered preview, or confirms the exporter is stable, export diagrams sequentially with `scripts/render_drawio.py preview <file.drawio> <preview.png>` and inspect the PNG. Stop after the first exporter failure or timeout; do not retry automatically. Report rendered review as unavailable and do not claim visual verification. Structural validation and icon inventory remain required either way.
+6. Do not launch Draw.io Desktop just to validate a generated diagram. If the user asks for a rendered preview, or confirms the exporter is stable, export diagrams sequentially with `scripts/render_drawio.py preview <file.drawio> <preview.png>` and inspect the PNG for blank icons, clipped labels, overlaps, confusing routes and legibility. After a successful preview, correct supported issues, rerun static checks and inspect a new preview of the corrected source, with at most five exports per source in the task, including requested format exports. Use a fresh destination for every export; the script refuses existing paths. When the final corrected source cannot be rendered and inspected, report its visual review as not performed. Stop after the first exporter failure or timeout; do not retry automatically. Report rendered review as unavailable and do not claim visual verification. Structural validation and icon inventory remain required either way.
 7. Check Archify in the active catalog and installed locations. If available, use its native workflow and verify the receipt and actual outputs. If a tool process cannot start, check the installed Archify Skill's documented shell-unavailable fallback; if used, report it as a fallback without claiming finalize receipts or gates. Distinguish structural validation, browser checks, and visual review. If Archify is absent, confirm no Archify artifacts were created.
 8. Report generated/missing status for each required artifact, the Archify result, and any evidence or tool blocker. Do not claim blocked checks passed.
 

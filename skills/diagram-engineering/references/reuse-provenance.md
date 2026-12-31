@@ -13,7 +13,7 @@ relative to each package; incorporated resources are maintained independently.
 | `scripts/check_drawio.py` | Same relative path | Preserve XML/SVG parsing, style and collision mechanisms. Add native component collisions, hierarchy/geometry preflight, corrected nested/relative geometry, IBM markup, explicit SVG/provider inventory and resource checks. |
 | `scripts/render_drawio.py` | Same relative path | Preserve executable discovery/export parameters. Remove retry advice; use only behind the new attempt guard. |
 | `references/drawio-xml.md` | Same relative path | Preserve authoring/icon standards; adapt full-package/default-cloud wording, local commands and provider validation for this Skill. |
-| `references/aws4-icons.md`, `azure-icons.md`, `google-cloud-icons.md` | Same relative paths | Preserve provider guidance; apply this Skill's single-attempt policy. |
+| `references/aws4-icons.md`, `azure-icons.md`, `google-cloud-icons.md` | Same relative paths | Preserve provider guidance; apply this Skill's bounded rendering policy. |
 | `examples/reference-application/component-diagram.mmd` and `.drawio` | `examples/reference-diagrams/` | Package the original logical style examples as instructional fixtures. |
 | Three provider `*-infrastructure.drawio` files in that directory | `examples/reference-diagrams/` | Package native styles and embedded SVGs needed after installation. Adjust only AWS card/label geometry where the stronger checker found collisions. No topology change. |
 

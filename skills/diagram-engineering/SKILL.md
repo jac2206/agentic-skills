@@ -6,7 +6,7 @@ description: >
   components, software components, layers, cloud infrastructure, deployment,
   integration, messaging, sequence, process, entity-relationship and data flow.
 metadata:
-  version: "2.4.1"
+  version: "2.5.0"
 ---
 
 # Diagram Engineering
@@ -35,7 +35,7 @@ Own diagram selection, notation, layout, generation and validation only.
   use `software-architecture-design` when available.
 - A comprehensive architecture document: use `architecture-documentation`.
 - General illustrations, UI mockups, dashboards, slide decks, or an HTML diagram
-  application. This Skill produces Mermaid and Draw.io sources only.
+  application. This Skill produces editable diagram sources and optional exports.
 - Implementing application code, infrastructure or a diagramming runtime.
 
 ## Inputs
@@ -47,6 +47,8 @@ Optional: selected type IDs from the [catalog](references/diagram-catalog.md),
 formats (`mermaid`, `drawio`, `both`), audience, language, output directory,
 current/reported/proposed status, provider, visual reference, existing IDs,
 renderer/editor version and capabilities, and allowed effects.
+Optional requested exports may include PNG, SVG or PDF when the selected renderer
+supports them; they supplement the selected editable source formats.
 
 Read only the active workspace and explicitly supplied sources. For a material
 gap, preserve an unknown or ask a focused question; do not invent technology,
@@ -66,7 +68,8 @@ valid inputs, but must remain visibly proposed. An icon is never deployment evid
   each view; different selected views may have different abstraction levels.
 
 The working model may be a small table in context; a separate model file is not
-mandatory. Previews, when produced, supplement the editable sources.
+mandatory. Previews and requested exports supplement the editable sources; do not
+claim an export format, resolution or DPI without verifying the actual result.
 
 ## Workflow
 
@@ -216,7 +219,7 @@ to this `SKILL.md`; no sibling installation or repository root is needed.
 | `examples/reference-diagrams/component-diagram.mmd` and `component-diagram.drawio` | Logical notation and style reference |
 | `examples/reference-diagrams/<provider>-infrastructure.drawio` | Bundled AWS, Azure and Google Cloud style/icon examples; Google uses `google-cloud-infrastructure.drawio`. No IBM example is claimed. |
 | `scripts/check_drawio.py` | Local structural, component/icon/text collision and SVG checks; Python 3.10+, standard library only |
-| `scripts/render_diagram.py` | Single-attempt render guard for Draw.io and Mermaid; Python 3.10+, standard library only |
+| `scripts/render_diagram.py` | Bounded render guard for Draw.io and Mermaid; Python 3.10+, standard library only |
 | `scripts/render_drawio.py` | Reused Desktop export backend; invoke through the render guard only |
 
 The Python scripts adapt the established mechanisms instead of replacing their
@@ -229,15 +232,19 @@ The external Mermaid CLI requires its own installed Node.js runtime; Python
 does not replace Mermaid's parser/renderer. Draw.io checking/export and the
 attempt guard do not require Node.js.
 
-### One attempt per renderer
+### Bounded rendering per file
 
 Keep one render-attempt record for the entire task and pass it to every call to
-`render_diagram.py`. Each file gets at most one attempt in each applicable
-renderer. After a renderer fails, times out, cannot start or is interrupted,
+`render_diagram.py`. Each source gets at most five attempts per renderer in a
+task, including previews, corrections and exports. After a successful render,
+inspect and, when needed, correct the source and render again within this limit;
+use a fresh output path for each attempt. Export only requested formats supported
+by the renderer and report unavailable exports. After a renderer fails, times out,
+cannot start or is interrupted,
 stop using that renderer for the rest of the task, including other files.
 Do not delete/change the record, switch executables or use the backend directly
 to retry. Reuse a known failure from the current task without another launch.
-The other renderer may have its own single attempt. Static checks and manual
+The other renderer has its own limit. Static checks and manual
 source review can continue, but cannot establish a visual pass. A fresh attempt
 after failure requires an explicit new user request.
 
@@ -288,7 +295,9 @@ after failure requires an explicit new user request.
 6. When a safe renderer is available, render and inspect the view through
    `render_diagram.py`, using one task-wide attempt record. Use Draw.io Desktop
    only for requested visual review or when the exporter is confirmed working.
-   Apply the one-attempt rule to both Draw.io and Mermaid; no retry after failure.
+   Apply the bounded rendering rule to both Draw.io and Mermaid; no retry after
+   failure. Inspect for empty icons, clipped labels and confusing routes as well
+   as overlap, proportions and legibility; distinguish inspection from automated checks.
 7. Report each check as `passed`, `failed`, `not run` or `not applicable`, with
    method and limitations. Follow the detailed gates in the authoring reference.
 
